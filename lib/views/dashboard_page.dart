@@ -6,7 +6,6 @@ import 'piramid_page.dart';
 import 'stopwatch_page.dart';
 import 'kelompok_page.dart';
 import 'login_page.dart';
-import 'weton_page.dart';
 import 'umur_page.dart';
 import 'hijriah_page.dart';
 import 'saka_page.dart';
@@ -87,13 +86,6 @@ class DashboardPage extends StatelessWidget {
             'Penghitung Waktu',
             Icons.timer_outlined,
             const StopwatchPage(),
-          ),
-          _buildMinimalistTile(
-            context,
-            'Konversi Weton',
-            'Cek Hari dan Pasaran Jawa',
-            Icons.calendar_month_outlined,
-            const WetonPage(),
           ),
           _buildMinimalistTile(
             context,
