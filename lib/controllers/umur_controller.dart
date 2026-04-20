@@ -8,7 +8,6 @@ class UmurController {
     int jam = sekarang.hour - lahir.hour;
     int menit = sekarang.minute - lahir.minute;
 
-    // Logika peminjaman berjenjang
     if (menit < 0) {
       jam--;
       menit += 60;
@@ -26,7 +25,7 @@ class UmurController {
       bulan += 12;
     }
 
-    // --- LOGIKA WETON (HARI & PASARAN JAWA) ---
+    // Logic Weton
     List<String> hariList = [
       'Senin',
       'Selasa',
@@ -37,8 +36,8 @@ class UmurController {
       'Minggu'
     ];
     String namaHari = hariList[lahir.weekday - 1];
-
-    // Patokan: 1 Januari 1970 adalah Kamis Wage (Index 0 = Wage)
+    
+    //patokan
     DateTime epoch = DateTime(1970, 1, 1);
     int selisihHari =
         DateTime(lahir.year, lahir.month, lahir.day).difference(epoch).inDays;

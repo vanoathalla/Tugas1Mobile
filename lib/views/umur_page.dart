@@ -12,8 +12,7 @@ class UmurPage extends StatefulWidget {
 class _UmurPageState extends State<UmurPage> {
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
-  // Ubah Map<String, int> jadi dynamic agar bisa nampung text Weton
-  Map<String, dynamic>? _hasil;
+  Map<String, dynamic>? _hasil; // Ubah Map<String, int> jadi dynamic agar bisa nampung text Weton
   final UmurController _controller = UmurController();
   Timer? _timer;
 
@@ -38,7 +37,6 @@ class _UmurPageState extends State<UmurPage> {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       DateTime? combinedDateTime = _getCombinedDateTime();
-      // Pastikan umurnya gak berubah jadi minus di tengah jalan kalau tiba-tiba kelewatan
       if (combinedDateTime != null &&
           mounted &&
           combinedDateTime.isBefore(DateTime.now())) {
@@ -50,17 +48,17 @@ class _UmurPageState extends State<UmurPage> {
   }
 
   void _pilihTanggalDanJam() async {
-    // 1. Munculkan Pemilih Tanggal
+    // 1. Input Tanggal
     DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: _selectedDate ?? DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime(
-          2100), // Kita allow future date di kalender, tapi diblokir di logic bawah
+          2100),
     );
 
     if (pickedDate != null) {
-      // 2. Langsung otomatis munculkan Pemilih Jam
+      // 2. Input Jam
       TimeOfDay? pickedTime = await showTimePicker(
         context: context,
         initialTime: _selectedTime ?? TimeOfDay.now(),
@@ -75,11 +73,11 @@ class _UmurPageState extends State<UmurPage> {
           pickedTime.minute,
         );
 
-        // 3. ERROR HANDLING: Cegah input masa depan
+        // 3. Tidak bisa input future
         if (combined.isAfter(DateTime.now())) {
           _timer?.cancel();
           setState(() {
-            _hasil = null; // Reset hasil kalau error
+            _hasil = null; 
           });
 
           if (mounted) {
@@ -94,10 +92,10 @@ class _UmurPageState extends State<UmurPage> {
               ),
             );
           }
-          return; // Hentikan proses
+          return; 
         }
 
-        // 4. Jika Valid, langsung eksekusi hasil
+        // 4. Eksekusi
         setState(() {
           _selectedDate = pickedDate;
           _selectedTime = pickedTime;
@@ -134,7 +132,7 @@ class _UmurPageState extends State<UmurPage> {
               ),
               const SizedBox(height: 24),
 
-              // Tombol Tunggal untuk Tanggal & Jam
+              // Tombol Tanggal & Jam
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -192,7 +190,6 @@ class _UmurPageState extends State<UmurPage> {
           _detailRow("Jam", _hasil!['jam'].toString()),
           _detailRow("Menit", _hasil!['menit'].toString()),
           const Divider(height: 32, thickness: 1),
-          // Nampilin Weton di Paling Bawah
           _detailRow("Weton", _hasil!['weton'].toString(), isHighlight: true),
         ],
       ),

@@ -17,7 +17,7 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
   String _angkaPertama = "";
   String _operasi = "";
   String _hasil = "";
-  bool _isDone = false; // Flag penanda tombol = sudah ditekan
+  bool _isDone = false; 
 
   @override
   void dispose() {
@@ -63,11 +63,10 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
 
           if (angkaKedua.isNotEmpty) {
             _hasil = _controller.hitung(_angkaPertama, angkaKedua, _operasi);
-            _isDone = true; // Angka input otomatis naik & jadi abu-abu
+            _isDone = true; 
           }
         }
       } else {
-        // Reset jika input angka baru setelah hasil keluar
         if (_isDone) {
           _displayController.text = value;
           _hasil = "";
@@ -98,50 +97,51 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
         onKey: (event) {
           if (event is RawKeyDownEvent) {
             if (event.logicalKey == LogicalKeyboardKey.enter) _handleInput("=");
-            if (event.logicalKey == LogicalKeyboardKey.escape)
-              _handleInput("AC");
-            if (event.logicalKey == LogicalKeyboardKey.backspace)
-              _handleInput("DEL");
+            if (event.logicalKey == LogicalKeyboardKey.escape) _handleInput("AC");
+            if (event.logicalKey == LogicalKeyboardKey.backspace) _handleInput("DEL");
           }
         },
         child: Column(
           children: [
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 32.0, vertical: 40.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  TextField(
-                    controller: _displayController,
-                    textAlign: TextAlign.right,
-                    readOnly: false,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(
-                        RegExp(r'[0-9+\-*/.=]'),
+            Expanded(
+              child: SingleChildScrollView(
+                reverse: true, 
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 40.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      TextField(
+                        controller: _displayController,
+                        textAlign: TextAlign.right,
+                        readOnly: false,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r'[0-9+\-*/.=]'),
+                          ),
+                        ],
+                        style: TextStyle(
+                            fontSize: _isDone ? 32 : 56,
+                            color: _isDone ? Colors.grey.shade400 : Colors.black,
+                            fontWeight: FontWeight.w500),
+                        decoration: const InputDecoration(
+                            border: InputBorder.none, hintText: "0"),
                       ),
+                      const SizedBox(height: 10),
+                      if (_isDone)
+                        Text(
+                          _hasil,
+                          style: const TextStyle(
+                              fontSize: 72,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black),
+                        ),
                     ],
-                    style: TextStyle(
-                        fontSize: _isDone ? 32 : 56, 
-                        color: _isDone ? Colors.grey.shade400 : Colors.black,
-                        fontWeight: FontWeight.w500),
-                    decoration: const InputDecoration(
-                        border: InputBorder.none, hintText: "0"),
                   ),
-                  const SizedBox(height: 10),
-                  if (_isDone)
-                    Text(
-                      _hasil,
-                      style: const TextStyle(
-                          fontSize: 72,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black),
-                    ),
-                ],
+                ),
               ),
             ),
-            const Spacer(),
-            // Area Tombol
+            
             Container(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -152,14 +152,8 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
                   _buildRow(["1", "2", "3", "="]),
                   Row(
                     children: [
-                      Expanded(
-                        flex: 2,
-                        child: _buildButton("0"),
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: _buildButton("."),
-                      ),
+                      Expanded(flex: 2, child: _buildButton("0")),
+                      Expanded(flex: 1, child: _buildButton(".")),
                     ],
                   ),
                 ],

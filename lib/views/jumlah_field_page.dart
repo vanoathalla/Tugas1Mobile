@@ -32,11 +32,11 @@ class _JumlahFieldPageState extends State<JumlahFieldPage> {
 
   void _hitungTotal() {
     if (_inputController.text.trim().isEmpty) {
-      _showError("Deret angkanya jangan dikosongin ye.");
+      _showError("Deret angkanya jangan dikosongin yeee.");
       return;
     }
     if (RegExp(r'[a-zA-Z]').hasMatch(_inputController.text)) {
-      _showError("Inputan ngawur! Jangan masukin huruf, pake angka aje.");
+      _showError("Tolong input yang benar! Jangan masukin huruf, pake angka aja.");
       return;
     }
 

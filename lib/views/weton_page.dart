@@ -78,7 +78,7 @@ class _WetonPageState extends State<WetonPage> {
 
               const SizedBox(height: 48),
 
-              // Result
+              // Hasil
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(24),

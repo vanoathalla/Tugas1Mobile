@@ -12,6 +12,7 @@ dependencies:
   cupertino_icons: ^1.0.6
   hijri: ^3.0.0 # Pastikan sejajar di bawah flutter
   intl: ^0.18.1 # Pastikan sejajar di bawah flutter
+  decimal: ^2.3.3
 
 dev_dependencies:
   flutter_test:

@@ -1,6 +1,6 @@
 class SakaController {
   Map<String, dynamic> konversiKeSaka(DateTime masehi) {
-    // 1. Tahun Saka dan Sasih (Aproksimasi)
+    // 1. Tahun Saka dan Sasih
     int tahunSaka = masehi.year - 78;
     if (masehi.month < 3) {
       tahunSaka -= 1;
@@ -22,11 +22,7 @@ class SakaController {
     ];
     String sasih = sasihValues[masehi.month - 1];
 
-    // ==========================================
-    // LOGIC ASLI DARI pawukon_service.dart
-    // ==========================================
-
-    // Normalize to midnight
+    // Normalisasi ke tengah malam
     final normalizedDate = DateTime(masehi.year, masehi.month, masehi.day);
 
     // Pivot Constants
@@ -36,12 +32,12 @@ class SakaController {
     final DateTime pivotDate1970 = DateTime(1970, 1, 1);
     const int pivotPawukonDay1970 = 33;
 
-    // Choose best pivot
+    // Pemilihan best pivot
     final isAfter2000 = normalizedDate.compareTo(pivotDate2000) >= 0;
     final pivot = isAfter2000 ? pivotDate2000 : pivotDate1970;
     final pivotDay = isAfter2000 ? pivotPawukonDay2000 : pivotPawukonDay1970;
 
-    // Day difference
+    // Perbedaan hari
     final dayDiff = normalizedDate.difference(pivot).inDays;
 
     // Position in cycle (1-210)
@@ -53,9 +49,7 @@ class SakaController {
     }
     if (angkaWuku == 0) angkaWuku = dayPawukon;
 
-    // ------------------------------------------
     // PERHITUNGAN WUKU & WEWARAN
-    // ------------------------------------------
 
     // WUKU (0-29)
     int noWuku = (angkaWuku / 7.0).ceil();
@@ -107,7 +101,7 @@ class SakaController {
       'Saniscara'
     ];
     List<int> saptaWaraUrip = [5, 4, 3, 7, 8, 6, 9];
-    int saptawaraId = normalizedDate.weekday % 7; // Sunday = 0
+    int saptawaraId = normalizedDate.weekday % 7; // Minggu = 0
     String saptawara = saptaWaraNames[saptawaraId];
     int uripSapta = saptaWaraUrip[saptawaraId];
 

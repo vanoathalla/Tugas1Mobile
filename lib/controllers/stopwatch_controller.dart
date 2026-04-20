@@ -15,7 +15,7 @@ class StopwatchController {
     String s = seconds.toString().padLeft(2, '0');
     String ms = hundreds.toString().padLeft(2, '0');
 
-    // Kalau sudah lewat 24 jam, tambahkan teks "hari"
+    // Kalau sudah lewat 24 jam, menambah teks "hari"
     if (days > 0) {
       return "$days hari, $h:$m:$s,$ms";
     } else {
